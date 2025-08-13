@@ -1,0 +1,144 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{patterns, positioning}
+\pagestyle{fancy}
+\fancyhf{}
+%\rhead{ASU Launch OPR Checklist}
+%\lhead{\includegraphics[height=0.5in]{asu_logo.png}}
+\cfoot{\thepage}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{}{0em}{}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+    {\Huge \textbf{CPMG LAUNCH OPR CHECKLIST}} \\
+    \vspace{0.2in}
+\end{center}
+
+\section*{Project Info}
+\textbf{Project Title:} {{PROJECT NAME}} \\
+\textbf{WebTMA Request Number:} {{WEBTMA REQUEST}} \\
+\textbf{WebTMA Estimate Number:} {{WEBTMA ESTIMATE}}
+
+\section*{General Project Information}
+\textbf{Project Sponsor:} {{PROJECT SPONSOR}} \\
+\textbf{User Group/School/College:} {{USER GROUP}} \\
+\textbf{Launch Estimator/PM:} {{ESTIMATOR}} \\
+\textbf{Launch Design Manager:} {{DESIGN MANAGER}} \\
+\textbf{Today's Date:} {{TODAYS DATE}}
+
+\section*{Project Description}
+\textbf{Project Location:} {{PROJECT LOCATION}} \\
+\textbf{Purpose / Background / Need for Project:} \\
+{Purpose / Background / Need for Project}
+
+\section*{Scope (Selected Items Only)}
+\begin{multicols}{2}
+\begin{itemize}[label=$\checkmark$]
+\item Demo
+\item Reno
+\item Civil Engineering \& Utilities
+\item Parking \& Transit
+\item Landscape
+\item Structural
+\item Mechanical
+\item Electrical
+\item Plumbing
+\item Fire Protection
+\item HazMat
+\item FFE/Applicance
+\item Acoustics
+\item Signage
+\item Information Technology (ET)
+\item Audio Visual
+\item Security/ISAAC
+\item ADA
+\item Code Review
+\item Food Services
+\item Sustainability
+\end{itemize}
+\end{multicols}
+
+\noindent \textbf{Out of Scope:} \\
+{Out of Scope Text}
+
+% --- Gantt Chart Insertion ---
+
+
+
+\section*{Project Timeline Overview}
+
+% Define ASU brand colors
+\definecolor{asuMaroon}{RGB}{140,29,64}
+\definecolor{asuGold}{RGB}{255,198,41}
+\definecolor{asuOrange}{RGB}{255,127,39}
+\definecolor{asuGreen}{RGB}{132,198,41}
+\definecolor{asuGray}{RGB}{90,90,90}
+
+\begin{center}
+\begin{tikzpicture}
+
+% Timeline segments (stretched)
+\fill[asuMaroon]  (0,0) rectangle (3,0.6);     % Programming
+\fill[asuGold]    (3,0) rectangle (4.5,0.6);   % Procurement
+\fill[asuOrange]  (4.5,0) rectangle (7.5,0.6); % Design
+\fill[asuGreen]   (7.5,0) rectangle (10.5,0.6);% Construction
+\fill[asuGray]    (10.5,0) rectangle (15,0.6); % Closeout
+
+% Date markers below the bar (aligned to new widths)
+\foreach \x/\label in {
+    0/{{PROGRAMMING DATE}},
+    3/{{PROCUREMENT DATE}},
+    4.5/{{DESIGN DATE}},
+    7.5/{{CONSTRUCTION DATE}},
+    10.5/{{CLOSEOUT START}},
+    15/{{CLOSEOUT END}}
+} {
+    \draw[black] (\x, 0) -- (\x, -0.25);
+    \node[font=\scriptsize, anchor=north east, rotate=45] at (\x, -0.3) {\label};
+}
+
+% Legend with more spacing
+\begin{scope}[yshift=-2.5cm]
+\node[draw=none, font=\scriptsize] at (1.5,0)   {\textcolor{asuMaroon}{\rule{12pt}{8pt}} \ Programming};
+\node[draw=none, font=\scriptsize] at (4.5,0)   {\textcolor{asuGold}{\rule{12pt}{8pt}} \ Procurement};
+\node[draw=none, font=\scriptsize] at (7.5,0)   {\textcolor{asuOrange}{\rule{12pt}{8pt}} \ Design};
+\node[draw=none, font=\scriptsize] at (10.5,0)  {\textcolor{asuGreen}{\rule{12pt}{8pt}} \ Construction};
+\node[draw=none, font=\scriptsize] at (13.5,0)  {\textcolor{asuGray}{\rule{12pt}{8pt}} \ Closeout};
+\end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+\section*{Budget}
+\textbf{DRR:} ${{DRR}} \\
+\textbf{Current Funding Request:} ${{FUNDING REQUEST}} \\
+\textbf{Total Project Budget (Estimate):} ${{BUDGET ESTIMATE}}
+
+\section*{Project Milestones}
+{Project Milestones}.
+
+\section*{Goals and Objectives}
+{Goals and Objectives}
+
+\section*{Known Risks or Assumptions}
+{Known Risks or Assumptions}
+
+\section*{Key Stakeholders}
+{{STAKEHOLDERS}}
+
+\end{document}
